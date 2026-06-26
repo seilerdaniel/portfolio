@@ -1,0 +1,224 @@
+---
+import { personal } from '../content/data';
+---
+
+<section class="hero" aria-label="Presentación">
+  <div class="container hero__inner">
+
+    <div class="hero__content">
+      <p class="eyebrow">{personal.role}</p>
+
+      <h1 class="hero__headline">
+        {personal.name.split(' ')[0]}<br />
+        <em>{personal.name.split(' ')[1]}</em>
+      </h1>
+
+      <div class="hero__meta">
+        <p class="hero__bio">
+          I build interfaces with <strong>Astro, React, TypeScript and Next.js</strong>.
+          I focus on real-world performance, accessibility, and code that remains maintainable over time.
+          Based in {personal.location}, I work remotely.
+        </p>
+
+        <div class="hero__stats" aria-label="Statistics">
+          <div class="stat">
+            <span class="stat__num">+3</span>
+            <span class="stat__label">Years of experience</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">12</span>
+            <span class="stat__label">Projects delivered</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">100</span>
+            <span class="stat__label">Lighthouse score</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__actions">
+        <a href="/#projects" class="btn btn--primary">View projects</a>
+        <a href={`mailto:${personal.email}`} class="btn btn--ghost">Contact me →</a>
+      </div>
+    </div>
+
+    <!-- Indicador de disponibilidad -->
+    {personal.available && (
+      <div class="availability" role="status" aria-label="Estado de disponibilidad">
+        <span class="availability__dot" aria-hidden="true"></span>
+        <span>Available for projects</span>
+      </div>
+    )}
+
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-top: 64px; /* altura del header */
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Ruido de fondo sutil */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    position: relative;
+    padding-top: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
+  }
+
+  .hero__content {
+    max-width: 860px;
+  }
+
+  .eyebrow {
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero__headline {
+    font-size: clamp(72px, 12vw, 128px);
+    margin-bottom: var(--space-xl);
+  }
+
+  .hero__headline em {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(242, 239, 231, 0.35);
+  }
+
+  .hero__meta {
+    display: flex;
+    gap: var(--space-2xl);
+    align-items: flex-start;
+    margin-bottom: var(--space-xl);
+  }
+
+  .hero__bio {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--color-muted);
+    max-width: 320px;
+    flex-shrink: 0;
+  }
+
+  .hero__bio strong {
+    color: rgba(242, 239, 231, 0.85);
+    font-weight: 400;
+  }
+
+  .hero__stats {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding-left: var(--space-xl);
+    border-left: 0.5px solid var(--color-subtle);
+  }
+
+  .stat__num {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 32px;
+    color: var(--color-cream);
+    line-height: 1;
+  }
+
+  .stat__label {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(242, 239, 231, 0.3);
+    margin-top: 4px;
+  }
+
+  /* ─── Botones ─────────────────────────────────────────── */
+  .hero__actions {
+    display: flex;
+    gap: var(--space-md);
+    align-items: center;
+  }
+
+  .btn {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn--primary {
+    background: var(--color-red);
+    color: var(--color-bg);
+    padding: 12px 24px;
+  }
+  .btn--primary:hover { background: var(--color-red-hover); }
+
+  .btn--ghost {
+    color: var(--color-muted);
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--color-subtle);
+  }
+  .btn--ghost:hover { color: var(--color-cream); border-color: var(--color-muted); }
+
+  /* ─── Disponibilidad ──────────────────────────────────── */
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: var(--space-xl);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: rgba(242, 239, 231, 0.35);
+  }
+
+  .availability__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4CAF50;
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4); }
+    70%  { box-shadow: 0 0 0 8px rgba(76, 175, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+  }
+
+  /* ─── Mobile ──────────────────────────────────────────── */
+  @media (max-width: 640px) {
+    .hero__meta {
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .hero__stats {
+      flex-direction: row;
+      border-left: none;
+      padding-left: 0;
+      border-top: 0.5px solid var(--color-subtle);
+      padding-top: var(--space-lg);
+      gap: var(--space-xl);
+    }
+    .hero__bio { max-width: 100%; }
+  }
+</style>

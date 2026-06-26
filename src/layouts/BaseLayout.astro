@@ -1,0 +1,204 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Daniel Seiler — Frontend Developer',
+  description = 'Frontend developer especializado en Astro, React y TypeScript. Construyo interfaces rápidas, accesibles y con identidad propia.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Daniel Seiler" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <!-- Cursor personalizado -->
+    <div class="cursor cursor__ring" id="cursor-ring" aria-hidden="true"></div>
+    <div class="cursor cursor__dot"  id="cursor-dot"  aria-hidden="true"></div>
+
+    <!-- Navegación -->
+    <header class="site-header">
+      <nav class="container site-nav" aria-label="Navegación principal">
+        <a href="/" class="site-nav__logo">Daniel Seiler</a>
+        <ul class="site-nav__links" role="list">
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/#stack">Stack</a></li>
+          <li><a href="/#sobre-mi">About me</a></li>
+        </ul>
+        <a href="/#contacto" class="site-nav__cta">Get in touch</a>
+      </nav>
+    </header>
+
+    <!-- Contenido de la página -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span class="site-footer__copy">© {new Date().getFullYear()} Daniel Seiler.</span>
+        <div class="site-footer__links">
+          <a href="https://github.com/danielseiler" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/danielseiler" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cursor script -->
+    <script>
+      const ring = document.getElementById('cursor-ring')!;
+      const dot  = document.getElementById('cursor-dot')!;
+
+      let mouseX = 0, mouseY = 0;
+      let ringX = 0,  ringY = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = mouseX + 'px';
+        dot.style.top  = mouseY + 'px';
+      });
+
+      // Ring sigue con suave inercia
+      (function loop() {
+        ringX += (mouseX - ringX) * 0.12;
+        ringY += (mouseY - ringY) * 0.12;
+        ring.style.left = ringX + 'px';
+        ring.style.top  = ringY + 'px';
+        requestAnimationFrame(loop);
+      })();
+
+      // Ocultar cursor nativo en touch
+      document.addEventListener('touchstart', () => {
+        dot.style.display  = 'none';
+        ring.style.display = 'none';
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  /* ─── Header ───────────────────────────────────────────── */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(15, 15, 16, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--color-subtle);
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .site-nav__logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-cream);
+    transition: color var(--transition-fast);
+  }
+  .site-nav__logo:hover { color: var(--color-red); }
+
+  .site-nav__links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .site-nav__links a {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    transition: color var(--transition-fast);
+  }
+  .site-nav__links a:hover { color: var(--color-cream); }
+
+  .site-nav__cta {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-bg);
+    background: var(--color-red);
+    padding: 8px 18px;
+    transition: background var(--transition-fast);
+  }
+  .site-nav__cta:hover { background: var(--color-red-hover); }
+
+  /* ─── Footer ───────────────────────────────────────────── */
+  .site-footer {
+    border-top: 0.5px solid var(--color-subtle);
+    padding: var(--space-xl) 0;
+    margin-top: var(--space-3xl);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-footer__copy {
+    font-size: 12px;
+    color: rgba(242, 239, 231, 0.25);
+    letter-spacing: 0.05em;
+  }
+
+  .site-footer__links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .site-footer__links a {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    transition: color var(--transition-fast);
+  }
+  .site-footer__links a:hover { color: var(--color-cream); }
+
+  /* ─── Mobile ───────────────────────────────────────────── */
+  @media (max-width: 640px) {
+    .site-nav__links { display: none; }
+    .cursor { display: none; }
+  }
+</style>

@@ -1,0 +1,294 @@
+---
+import { Image } from 'astro:assets';
+import danielPhoto from '../assets/perfil-sf.png';
+---
+
+<section id="sobre-mi" class="about" aria-labelledby="about-heading">
+  <div class="container about__inner">
+
+    <!-- Left: photo -->
+    <div class="about__photo-wrap">
+      <div class="about__photo-frame">
+        <Image
+          src={danielPhoto}
+          alt="Daniel Seiler — Frontend Developer"
+          width={600}
+          height={750}
+          loading="lazy"
+          decoding="async"
+          class="about__photo"
+          format="webp"
+          quality={85}
+        />
+        <div class="about__badge" aria-label="Available for projects">
+          <span class="about__badge-dot" aria-hidden="true"></span>
+          Available
+        </div>
+      </div>
+
+      <div class="about__photo-meta">
+        <span class="about__location">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M6 1C4.07 1 2.5 2.57 2.5 4.5c0 2.72 3.5 6.5 3.5 6.5s3.5-3.78 3.5-6.5C9.5 2.57 7.93 1 6 1zm0 4.75a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" fill="currentColor"/>
+          </svg>
+          Buenos Aires, Argentina
+        </span>
+        <span class="about__divider" aria-hidden="true">·</span>
+        <span class="about__remote">Remote</span>
+      </div>
+    </div>
+
+    <!-- Right: text -->
+    <div class="about__content">
+      <p class="eyebrow">About me</p>
+      <h2 id="about-heading" class="about__title">
+        Developer<br /><em>& creator</em>
+      </h2>
+
+      <div class="about__bio">
+        <p>
+          I'm a frontend developer based in Buenos Aires. I build interfaces
+          end-to-end — from architecture to the final user experience — with a
+          focus on <strong>performance, accessibility, and design that has its
+          own voice</strong>.
+        </p>
+        <p>
+          My core stack is Astro, React, TypeScript, and Next.js. I'm drawn to
+          the intersection of development and design: making intentional visual
+          decisions without losing sight of code quality and maintainability.
+        </p>
+        <p>
+          Outside of code, I create productivity and technology content in
+          Spanish under the brand <strong>Simplemente Daniel</strong> — teaching
+          Notion, digital minimalism, and productivity systems to thousands of
+          people across Latin America.
+        </p>
+      </div>
+
+      <ul class="about__values" aria-label="Work principles">
+        <li class="about__value">
+          <span class="about__value-icon" aria-hidden="true">01</span>
+          <div>
+            <strong>Performance first</strong>
+            <span>Lighthouse 100 is not a vanity metric.</span>
+          </div>
+        </li>
+        <li class="about__value">
+          <span class="about__value-icon" aria-hidden="true">02</span>
+          <div>
+            <strong>Code that ages well</strong>
+            <span>Fewer dependencies, deeper understanding of fundamentals.</span>
+          </div>
+        </li>
+        <li class="about__value">
+          <span class="about__value-icon" aria-hidden="true">03</span>
+          <div>
+            <strong>Design with intention</strong>
+            <span>I don't just execute mockups — I understand why they work.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .about {
+    padding: var(--space-3xl) 0;
+  }
+
+  .about__inner {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+
+  /* ─── Photo ───────────────────────────────────────────── */
+  .about__photo-wrap {
+    position: sticky;
+    top: calc(64px + var(--space-xl));
+  }
+
+  .about__photo-frame {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about__photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(15%) contrast(1.05);
+    transition: filter var(--transition-base);
+  }
+
+  .about__photo-frame:hover .about__photo {
+    filter: grayscale(0%) contrast(1);
+  }
+
+  .about__photo-frame::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 48px; height: 48px;
+    border-bottom: 2px solid var(--color-red);
+    border-right:  2px solid var(--color-red);
+    pointer-events: none;
+  }
+
+  /* ─── Badge ───────────────────────────────────────────── */
+  .about__badge {
+    position: absolute;
+    top: 16px; left: 16px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(15, 15, 16, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 0.5px solid var(--color-subtle);
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(242, 239, 231, 0.7);
+  }
+
+  .about__badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #4CAF50;
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4);
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0   rgba(76, 175, 80, 0.4); }
+    70%  { box-shadow: 0 0 0 8px rgba(76, 175, 80, 0);   }
+    100% { box-shadow: 0 0 0 0   rgba(76, 175, 80, 0);   }
+  }
+
+  /* ─── Photo meta ──────────────────────────────────────── */
+  .about__photo-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: rgba(242, 239, 231, 0.3);
+    letter-spacing: 0.04em;
+  }
+
+  .about__location {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .about__divider { opacity: 0.3; }
+  .about__remote  { color: rgba(242, 239, 231, 0.25); }
+
+  /* ─── Content ─────────────────────────────────────────── */
+  .about__content { padding-top: var(--space-sm); }
+
+  .eyebrow { margin-bottom: var(--space-md); }
+
+  .about__title {
+    font-size: clamp(48px, 6vw, 72px);
+    margin-bottom: var(--space-xl);
+  }
+
+  .about__title em {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(242, 239, 231, 0.25);
+  }
+
+  /* ─── Bio ─────────────────────────────────────────────── */
+  .about__bio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+    border-bottom: 0.5px solid var(--color-subtle);
+  }
+
+  .about__bio p {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(242, 239, 231, 0.55);
+    max-width: 520px;
+  }
+
+  .about__bio strong {
+    color: rgba(242, 239, 231, 0.85);
+    font-weight: 400;
+  }
+
+  /* ─── Values ──────────────────────────────────────────── */
+  .about__values {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about__value {
+    display: flex;
+    gap: var(--space-lg);
+    align-items: flex-start;
+    padding: var(--space-lg) 0;
+    border-bottom: 0.5px solid rgba(242, 239, 231, 0.07);
+  }
+
+  .about__value:first-child {
+    border-top: 0.5px solid rgba(242, 239, 231, 0.07);
+  }
+
+  .about__value-icon {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: rgba(242, 239, 231, 0.2);
+    min-width: 24px;
+    padding-top: 2px;
+  }
+
+  .about__value div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .about__value strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(242, 239, 231, 0.75);
+    letter-spacing: 0.01em;
+  }
+
+  .about__value span {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(242, 239, 231, 0.35);
+    line-height: 1.6;
+  }
+
+  /* ─── Mobile ──────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .about__inner {
+      grid-template-columns: 1fr;
+    }
+    .about__photo-wrap {
+      position: static;
+      max-width: 280px;
+    }
+    .about__title { font-size: 48px; }
+  }
+</style>

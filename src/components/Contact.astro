@@ -1,0 +1,307 @@
+---
+const email   = 'dseiler.dev@gmail.com';
+const github  = 'https://github.com/seilerdaniel';
+const linkedin = 'https://linkedin.com/in/danielseiler';
+const tiktok  = 'https://tiktok.com/@simplementedaniel';
+---
+
+<section id="contacto" class="contact" aria-labelledby="contact-heading">
+  <div class="container">
+
+    <div class="contact__header">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-heading" class="contact__title">
+          Let's work<br /><em>together</em>
+        </h2>
+      </div>
+      <p class="contact__sub">
+        Have a project in mind? Reach out directly or find me on social.
+        I reply within 24 hours — in English or Spanish.
+      </p>
+    </div>
+
+    <div class="contact__body">
+
+      <!-- Email -->
+      <div class="contact__email-block">
+        <span class="contact__email-label">Direct email</span>
+        <div class="contact__email-row">
+          <a href={`mailto:${email}`} class="contact__email-link" aria-label={`Email ${email}`}>
+            {email}
+          </a>
+          <button
+            class="contact__copy-btn"
+            data-email={email}
+            aria-label="Copy email to clipboard"
+            title="Copy"
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <rect x="4.5" y="4.5" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1"/>
+              <path d="M3 9.5H2a.5.5 0 0 1-.5-.5V2a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1" stroke="currentColor" stroke-width="1"/>
+            </svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <span class="contact__copy-feedback" aria-live="polite"></span>
+      </div>
+
+      <div class="contact__divider" aria-hidden="true">or</div>
+
+      <!-- Social links -->
+      <nav class="contact__socials" aria-label="Social profiles">
+
+        <a href={github} target="_blank" rel="noopener noreferrer" class="contact__social-link">
+          <svg class="contact__social-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M10 1.667A8.333 8.333 0 0 0 1.667 10c0 3.682 2.388 6.806 5.703 7.906.417.077.57-.181.57-.402 0-.198-.007-.724-.011-1.42-2.32.504-2.81-1.119-2.81-1.119-.38-.964-.927-1.22-.927-1.22-.758-.518.057-.508.057-.508.838.059 1.279.86 1.279.86.744 1.275 1.952.907 2.428.693.076-.539.291-.907.529-1.115-1.852-.21-3.8-.926-3.8-4.123 0-.91.325-1.655.859-2.238-.086-.21-.372-1.058.081-2.207 0 0 .7-.224 2.292.854A7.98 7.98 0 0 1 10 5.84c.709.003 1.422.096 2.088.28 1.591-1.078 2.29-.854 2.29-.854.454 1.15.168 1.997.082 2.207.535.583.858 1.328.858 2.238 0 3.205-1.951 3.91-3.808 4.117.299.258.566.767.566 1.546 0 1.116-.01 2.015-.01 2.29 0 .223.15.483.574.401A8.335 8.335 0 0 0 18.333 10 8.333 8.333 0 0 0 10 1.667Z" fill="currentColor"/>
+          </svg>
+          <span>GitHub</span>
+          <span class="contact__social-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href={linkedin} target="_blank" rel="noopener noreferrer" class="contact__social-link">
+          <svg class="contact__social-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M16.667 1.667H3.333A1.667 1.667 0 0 0 1.667 3.333v13.334A1.667 1.667 0 0 0 3.333 18.333h13.334A1.667 1.667 0 0 0 18.333 16.667V3.333A1.667 1.667 0 0 0 16.667 1.667ZM6.667 15H4.167V7.917h2.5V15ZM5.417 6.833a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5ZM15.833 15h-2.5v-3.75c0-.917-.75-1.667-1.666-1.667-.917 0-1.667.75-1.667 1.667V15h-2.5V7.917h2.5v1.25a2.917 2.917 0 0 1 2.5-1.25c1.84 0 3.333 1.493 3.333 3.333V15Z" fill="currentColor"/>
+          </svg>
+          <span>LinkedIn</span>
+          <span class="contact__social-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href={tiktok} target="_blank" rel="noopener noreferrer" class="contact__social-link">
+          <svg class="contact__social-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M17.083 4.583a4.583 4.583 0 0 1-4.583-4.583h-3.333v13.333a2.083 2.083 0 1 1-2.917-1.916V8.083A5.417 5.417 0 1 0 11.667 13.333V7.083a7.867 7.867 0 0 0 5.416 2.167V5.917a4.6 4.6 0 0 1-2.5-.833" fill="currentColor"/>
+          </svg>
+          <span>TikTok</span>
+          <span class="contact__social-arrow" aria-hidden="true">↗</span>
+        </a>
+
+      </nav>
+    </div>
+
+    <div class="contact__footer">
+      <p class="contact__footer-note">
+        Open to freelance projects, collaborations, and full-time opportunities.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.contact__copy-btn');
+  const feedback = document.querySelector<HTMLElement>('.contact__copy-feedback');
+
+  btn?.addEventListener('click', async () => {
+    const email = btn.dataset.email ?? '';
+    try {
+      await navigator.clipboard.writeText(email);
+      if (feedback) feedback.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        if (feedback) feedback.textContent = '';
+        btn.classList.remove('copied');
+      }, 2000);
+    } catch {
+      if (feedback) feedback.textContent = 'Could not copy';
+    }
+  });
+</script>
+
+<style>
+  .contact {
+    padding: var(--space-3xl) 0 var(--space-2xl);
+    border-top: 0.5px solid var(--color-subtle);
+  }
+
+  /* ─── Header ──────────────────────────────────────────── */
+  .contact__header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: end;
+    padding-bottom: var(--space-2xl);
+    border-bottom: 0.5px solid var(--color-subtle);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .eyebrow { margin-bottom: var(--space-md); }
+
+  .contact__title {
+    font-size: clamp(48px, 7vw, 80px);
+  }
+
+  .contact__title em {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(242, 239, 231, 0.25);
+  }
+
+  .contact__sub {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(242, 239, 231, 0.45);
+    max-width: 400px;
+    align-self: end;
+  }
+
+  /* ─── Body ────────────────────────────────────────────── */
+  .contact__body {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xl);
+  }
+
+  /* ─── Email ───────────────────────────────────────────── */
+  .contact__email-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contact__email-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(242, 239, 231, 0.25);
+  }
+
+  .contact__email-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .contact__email-link {
+    font-family: var(--font-display);
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-cream);
+    border-bottom: 0.5px solid rgba(242, 239, 231, 0.2);
+    padding-bottom: 2px;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .contact__email-link:hover {
+    color: var(--color-red);
+    border-color: var(--color-red);
+  }
+
+  /* ─── Copy button ─────────────────────────────────────── */
+  .contact__copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 0.5px solid rgba(242, 239, 231, 0.15);
+    color: rgba(242, 239, 231, 0.35);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: var(--font-body);
+    white-space: nowrap;
+  }
+
+  .contact__copy-btn:hover {
+    border-color: rgba(242, 239, 231, 0.35);
+    color: var(--color-cream);
+  }
+
+  .contact__copy-btn.copied {
+    border-color: #4CAF50;
+    color: #4CAF50;
+  }
+
+  .contact__copy-feedback {
+    font-size: 11px;
+    color: #4CAF50;
+    letter-spacing: 0.06em;
+    min-height: 16px;
+  }
+
+  /* ─── Divider ─────────────────────────────────────────── */
+  .contact__divider {
+    font-size: 12px;
+    color: rgba(242, 239, 231, 0.2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  /* ─── Social links ────────────────────────────────────── */
+  .contact__socials {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact__social-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 0.5px solid rgba(242, 239, 231, 0.07);
+    color: rgba(242, 239, 231, 0.45);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    transition: color var(--transition-fast);
+    min-width: 160px;
+  }
+
+  .contact__social-link:first-child {
+    border-top: 0.5px solid rgba(242, 239, 231, 0.07);
+  }
+
+  .contact__social-link:hover { color: var(--color-cream); }
+
+  .contact__social-link:hover .contact__social-arrow {
+    color: var(--color-red);
+    transform: translate(2px, -2px);
+  }
+
+  .contact__social-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    opacity: 0.5;
+    transition: opacity var(--transition-fast);
+  }
+
+  .contact__social-link:hover .contact__social-icon { opacity: 1; }
+
+  .contact__social-arrow {
+    margin-left: auto;
+    font-size: 14px;
+    color: rgba(242, 239, 231, 0.2);
+    transition: color var(--transition-fast), transform var(--transition-fast);
+    display: inline-block;
+  }
+
+  /* ─── Footer ──────────────────────────────────────────── */
+  .contact__footer {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 0.5px solid rgba(242, 239, 231, 0.07);
+  }
+
+  .contact__footer-note {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(242, 239, 231, 0.2);
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── Mobile ──────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .contact__header { grid-template-columns: 1fr; }
+    .contact__body   { flex-direction: column; align-items: flex-start; gap: var(--space-xl); }
+  }
+</style>
